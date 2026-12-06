@@ -1,0 +1,87 @@
+name: clinica
+
+topology:
+  nodes:
+    router1:
+      kind: cisco_iol
+      image: vrnetlab/cisco_iol:17.12.01
+    router2:
+      kind: cisco_iol
+      image: vrnetlab/cisco_iol:17.12.01
+    router3:
+      kind: cisco_iol
+      image: vrnetlab/cisco_iol:17.12.01
+
+    switch1:
+      kind: cisco_iol
+      type: l2
+      image: vrnetlab/cisco_iol:L2-17.12.01
+    switch2:
+      kind: cisco_iol
+      type: l2
+      image: vrnetlab/cisco_iol:L2-17.12.01
+    switch3:
+      kind: cisco_iol
+      type: l2
+      image: vrnetlab/cisco_iol:L2-17.12.01
+    switch4:
+      kind: cisco_iol
+      type: l2
+      image: vrnetlab/cisco_iol:L2-17.12.01
+
+    host1:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - ip addr add 172.16.10.2/26 dev eth1
+        - ip route replace default via 172.16.10.1 dev eth1
+        - sh -c 'printf "nameserver 172.16.10.195\nsearch clinica.local\n" > /etc/resolv.conf'
+    host2:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - ip addr add 172.16.10.66/26 dev eth1
+        - ip route replace default via 172.16.10.65 dev eth1
+        - sh -c 'printf "nameserver 172.16.10.195\nsearch clinica.local\n" > /etc/resolv.conf'
+    host3:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - ip addr add 172.16.10.67/26 dev eth1
+        - ip route replace default via 172.16.10.65 dev eth1
+        - sh -c 'printf "nameserver 172.16.10.195\nsearch clinica.local\n" > /etc/resolv.conf'
+    host4:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - ip addr add 172.16.10.130/26 dev eth1
+        - ip route replace default via 172.16.10.129 dev eth1
+        - sh -c 'printf "nameserver 172.16.10.195\nsearch clinica.local\n" > /etc/resolv.conf'
+    server:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - ip addr add 172.16.10.195/26 dev eth1
+        - ip route replace default via 172.16.10.200 dev eth1
+        - sh -c 'printf "nameserver 172.16.10.195\nsearch clinica.local\n" > /etc/resolv.conf'
+
+  links:
+    # Enlaces WAN Backbone (Area 0)
+    - endpoints: ["router1:e0/1", "router2:e0/1"]
+    - endpoints: ["router2:e0/2", "router3:e0/1"]
+
+    # Enlaces hacia Centro de Datos VLAN 40 (Redundancia HSRP + OSPF Costo 50 / 100)
+    - endpoints: ["router1:e0/2", "switch4:e0/2"]
+    - endpoints: ["router3:e0/2", "switch4:e0/3"]
+
+    # Enlaces Router-on-a-Stick hacia Areas Operativas (VLAN 10, 20, 30)
+    - endpoints: ["router1:e0/3", "switch1:e0/1"]
+    - endpoints: ["router2:e0/3", "switch2:e0/1"]
+    - endpoints: ["router3:e0/3", "switch3:e0/1"]
+
+    # Enlaces de Acceso a Hosts y Servidor
+    - endpoints: ["switch1:e0/2", "host1:eth1"]
+    - endpoints: ["switch2:e0/2", "host2:eth1"]
+    - endpoints: ["switch2:e0/3", "host3:eth1"]
+    - endpoints: ["switch3:e0/2", "host4:eth1"]
+    - endpoints: ["switch4:e0/1", "server:eth1"]
