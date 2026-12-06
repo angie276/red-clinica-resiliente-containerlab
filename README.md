@@ -21,13 +21,18 @@ enrutamiento OSPF (proceso, redes por área y costos de interfaz), HSRP v2
 (con preemption) y el direccionamiento IP en cada interfaz, incluyendo las
 estaciones clínicas (host1–host4).
 
-![Configuración de R1: OSPF, costo y HSRP v2 Active](<img width="498" height="512" alt="Captura de pantalla 2026-12-06 172632" src="https://github.com/user-attachments/assets/126e5bbc-67a7-4f2c-a9e8-f88103ae15c8" />)
-![Configuración de R2: OSPF multiárea](<img width="370" height="263" alt="Captura de pantalla 2026-12-06 172550" src="https://github.com/user-attachments/assets/1f91f5bc-918d-4780-bd61-169d9aa7dcdf" />)
-![Configuración de R3: OSPF, costo y HSRP v2 Standby](<img width="488" height="490" alt="Captura de pantalla 2026-12-06 172449" src="https://github.com/user-attachments/assets/22553d44-9492-4eb2-9c71-f7e257be2274" />)
+
+#### Configuración de R1: OSPF, costo y HSRP v2 Active
+<img width="498" height="512" alt="Captura de pantalla 2026-12-06 172632" src="https://github.com/user-attachments/assets/126e5bbc-67a7-4f2c-a9e8-f88103ae15c8" />
+#### Configuración de R2: OSPF, VLAN
+<img width="370" height="263" alt="Captura de pantalla 2026-12-06 172550" src="https://github.com/user-attachments/assets/1f91f5bc-918d-4780-bd61-169d9aa7dcdf" />
+#### Configuración de R3: OSPF, costo y HSRP v2 Standby
+<img width="488" height="490" alt="Captura de pantalla 2026-12-06 172449" src="https://github.com/user-attachments/assets/22553d44-9492-4eb2-9c71-f7e257be2274" />
 
 *Verificación de interfaces, OSPF y HSRP v2 en los 3 routers de la topología.*
 
-![Direccionamiento en hosts clínicos](<img width="874" height="945" alt="image" src="https://github.com/user-attachments/assets/96d3b88a-c701-42b6-84dc-a12508a1f641" />)
+#### Direccionamiento en hosts clínicos
+<img width="874" height="945" alt="image" src="https://github.com/user-attachments/assets/96d3b88a-c701-42b6-84dc-a12508a1f641" />
 
 *Configuración estática /26 y resolución DNS en los hosts host1–host4.*
 
