@@ -48,7 +48,7 @@ proyecto ante el docente.
 
 ## Aporte del equipo
 - Distribución de routers en las áreas OSPF
-- Archivo de despliegue (`topology.yml`) para Containerlab, elaborado por
+- Archivo de despliegue (`clinica_topo.yml`) para Containerlab, elaborado por
   un compañero a partir del diseño acordado en equipo
 - Implementación de los controles de seguridad de Capa 2
 - Pruebas de failover y validación de tráfico con Wireshark
