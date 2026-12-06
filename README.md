@@ -34,7 +34,6 @@ estaciones clínicas (host1–host4).
 
 <img width="488" height="490" alt="Captura de pantalla 2026-12-06 172449" src="https://github.com/user-attachments/assets/22553d44-9492-4eb2-9c71-f7e257be2274" />
 
-*Verificación de interfaces, OSPF y HSRP v2 en los 3 routers de la topología.*
 
 #### Direccionamiento en hosts clínicos
 
